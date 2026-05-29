@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Meu CRUD</title>
+</head>
+<body>
+    <input id="nome" placeholder="Digite um nome">
+    <button onclick="adicionar()">Salvar</button>
+    <ul id="lista"></ul>
+
+    <script>
+        // A lógica que conecta com o seu servidor (server.js)
+        async function adicionar() {
+          const nome = document.getElementById('nome').value;
+          await fetch('http://localhost:3000/items', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nome })
+          });
+          location.reload(); // Recarrega a página para atualizar a lista
+        }
+    </script>
+</body>
+</html>
